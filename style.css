@@ -1,0 +1,346 @@
+/* ============================================================
+   Software de Antes del Año 2000 — Hoja de estilos
+   Estética retro Windows 95, con mejoras modernas: responsivo,
+   accesibilidad,	targetas de contenido y navegación fija.
+   ============================================================ */
+
+/* ---------- Reset bàsic ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --win95-grey: hsl(0, 0%, 75%);
+    --win95-grey-dark: hsl(0, 0%, 50%);
+    --win95-blue: hsl(240, 100%, 25%);
+    --win95-blue-light: hsl(220, 90%, 40%);
+    --win95-teal: hsl(180, 100%, 25%);
+    --win95-white: hsl(0, 0%, 100%);
+    --win95-black: hsl(0, 0%, 0%);
+    --shadow-out: 2px 2px 0 var(--win95-grey-dark), -1px -1px 0 var(--win95-white);
+    --shadow-in: inset 1px 1px 0 var(--win95-white), inset -1px -1px 0 var(--win95-grey-dark);
+    --max-width: 960px;
+    --font-ui: 'MS Sans Serif', 'Segoe UI', Tahoma, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;        /* compensa navbar fija al saltar anclas */
+}
+
+body {
+    font-family: 'MS Sans Serif', 'Tahoma', 'Arial', sans-serif;
+    background-color: var(--win95-grey);
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            transparent 0,
+            transparent 2px,
+            rgba(0, 0, 0, 0.02) 2px,
+            rgba(0, 0, 0, 0.02) 4px
+        );
+    color: #333333;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* ---------- Header ---------- */
+header {
+    background-color: var(--win95-blue);
+    color: var(--win95-white);
+    padding: 20px 16px;
+    width: 100%;
+    text-align: center;
+    border-bottom: 2px solid var(--win95-white);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+    margin: 0 0 6px 0;
+    font-size: clamp(1.6em, 4vw, 2.5em);
+    text-shadow: 2px 2px var(--win95-black);
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    margin: 0;
+    font-size: 0.95em;
+    opacity: 0.85;
+}
+
+/* ---------- Navbar fija ---------- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    background-color: var(--win95-grey);
+    border-bottom: 2px solid var(--win95-grey-dark);
+    box-shadow: var(--shadow-in);
+    padding: 6px 10px;
+}
+
+.navbar ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar li {
+    margin: 0;
+}
+
+.navbar a {
+    display: inline-block;
+    padding: 6px 12px;
+    font-size: 0.9em;
+    color: var(--win95-black);
+    text-decoration: none;
+    background-color: var(--win95-grey);
+    border: 2px outset var(--win95-white);
+    transition: background-color 0.1s, transform 0.05s;
+}
+
+.navbar a:hover {
+    background-color: var(--win95-teal);
+    color: var(--win95-white);
+}
+
+.navbar a:active {
+    border-style: inset;
+    transform: translateY(1px);
+}
+
+.navbar a:focus-visible {
+    outline: 2px dashed var(--win95-blue);
+    outline-offset: 2px;
+}
+
+/* ---------- Main ---------- */
+main {
+    background-color: var(--win95-white);
+    border: 3px outset var(--win95-grey-dark);
+    padding: 24px;
+    margin: 20px;
+    width: 92%;
+    max-width: var(--max-width);
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Intro ---------- */
+.intro {
+    background-color: #FFFFE1;        /* amarillo claro tipo "cuadro de ayuda" */
+    border: 2px inset var(--win95-grey);
+    padding: 14px 18px;
+    margin-bottom: 28px;
+}
+
+.intro p {
+    margin: 0 0 10px 0;
+}
+
+.intro .hint {
+    font-size: 0.88em;
+    font-style: italic;
+    color: #555;
+    margin: 0;
+}
+
+/* ---------- Categorías ---------- */
+.category {
+    margin-top: 30px;
+    scroll-margin-top: 110px;
+}
+
+.category h2 {
+    background-color: var(--win95-teal);
+    color: var(--win95-white);
+    padding: 10px 16px;
+    border: 2px solid var(--win95-black);
+    margin: 0 0 18px 0;
+    font-size: clamp(1.3em, 3vw, 1.8em);
+    text-shadow: 1px 1px var(--win95-black);
+    letter-spacing: 0.4px;
+}
+
+.category > p {
+    line-height: 1.65;
+    margin-bottom: 18px;
+}
+
+/* ---------- Tarjetas de software ---------- */
+.software-card {
+    background-color: #F8F8F8;
+    border: 2px outset var(--win95-grey);
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+.software-card:hover {
+    background-color: #FFFFE1;
+    box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.software-card h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.15em;
+    color: var(--win95-blue);
+}
+
+.software-card p {
+    line-height: 1.6;
+    margin: 8px 0 0 0;
+    font-size: 0.95em;
+}
+
+.software-card code {
+    background-color: #E0E0E0;
+    border: 1px solid var(--win95-grey-dark);
+    padding: 1px 5px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+/* ---------- Badge de año ---------- */
+.badge {
+    display: inline-block;
+    background-color: var(--win95-blue);
+    color: var(--win95-white);
+    font-size: 0.75em;
+    padding: 2px 8px;
+    margin-left: 8px;
+    border: 1px solid var(--win95-black);
+    vertical-align: middle;
+    letter-spacing: 0.3px;
+}
+
+/* ---------- Volver arriba ---------- */
+.back-top {
+    text-align: center;
+    margin: 6px 0 20px 0;
+}
+
+.back-top a {
+    display: inline-block;
+    padding: 6px 14px;
+    color: var(--win95-blue);
+    text-decoration: none;
+    background-color: var(--win95-grey);
+    border: 2px outset var(--win95-white);
+    font-size: 0.9em;
+}
+
+.back-top a:hover {
+    background-color: var(--win95-teal);
+    color: var(--win95-white);
+}
+
+.back-top a:active {
+    border-style: inset;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    background-color: var(--win95-blue);
+    color: var(--win95-white);
+    text-align: center;
+    padding: 14px 16px;
+    width: 100%;
+    border-top: 2px solid var(--win95-white);
+    margin-top: 20px;
+    box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.25);
+}
+
+footer p {
+    margin: 2px 0;
+    font-size: 0.85em;
+}
+
+.footer-meta {
+    opacity: 0.7;
+    font-size: 0.78em !important;
+}
+
+/* ---------- Tipografía general ---------- */
+p {
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+ul {
+    list-style-type: square;
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+
+li {
+    margin-bottom: 5px;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 640px) {
+    main {
+        width: 96%;
+        padding: 16px;
+        margin: 12px;
+    }
+
+    .software-card {
+        padding: 12px;
+    }
+
+    .navbar a {
+        padding: 5px 8px;
+        font-size: 0.82em;
+    }
+
+    .badge {
+        display: block;
+        margin: 4px 0 0 0;
+        width: fit-content;
+    }
+}
+
+/* ---------- Accesibilidad: movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    * {
+        transition: none !important;
+    }
+}
+
+/* ---------- Print: limpio para纸质 ---------- */
+@media print {
+    header, .navbar, .back-top {
+        display: none;
+    }
+    body {
+        background: var(--win95-white);
+        color: var(--win95-black);
+    }
+    main {
+        width: 100%;
+        max-width: none;
+        border: none;
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+    }
+    .software-card {
+        border: 1px solid #999;
+        page-break-inside: avoid;
+    }
+}
